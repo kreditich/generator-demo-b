@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow" data-publish>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вариант Б · Генератор {{модель}} – автономное электропитание в {{город}}</title>
+<meta name="description" content="Генератор {{модель}} в {{город}}: электричество для дома, склада и стройки, когда сети нет. Подберём мощность под нагрузки.">
+<meta property="og:title" content="Генератор {{модель}} – свет, когда сети нет">
+<meta property="og:image" content="assets/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M18 3 7 18h8l-2 11 12-17h-8z%27 fill=%27%23f2a73b%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vibe.css">
+<style>
+  /* ---- тема: индустриальный сумрак, янтарь --------------------------------- */
+  .v-page {
+    --v-canvas: #eceff2; --v-surface: #ffffff;
+    --v-ink: #14181d; --v-ink-soft: #5b6470;
+    --v-accent: #e8960f; --v-accent-ink: #1a1205;
+    --v-font-display: "Geologica", "Arial", system-ui, sans-serif;
+    --v-font-text: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    --v-shadow-color: 20 24 29;
+    --v-e1: 0 1px 2px rgb(var(--v-shadow-color) / .08), 0 6px 18px rgb(var(--v-shadow-color) / .08);
+    --v-e2: 0 2px 6px rgb(var(--v-shadow-color) / .08), 0 18px 48px rgb(var(--v-shadow-color) / .14);
+    --v-radius: 4px;
+    --v-measure: 58ch;
+    transition: none;
+  }
+  .v-page .v-display { font-weight: 700; letter-spacing: -0.02em; }
+  .v-page .v-display--xl { letter-spacing: -0.03em; }
+  .v-page .v-btn { border-radius: 3px; box-shadow: none; }
+  .v-page a.v-btn { color: var(--v-accent-ink); }
+  .v-page .v-btn:hover { box-shadow: 0 0 0 1px var(--v-accent), 0 8px 30px rgb(242 167 59 / .28); }
+  .v-page .v-label { font-weight: 500; }
+
+  #top, #kak { --v-ink: #f3f5f8; --v-ink-soft: #c3cad4; color: #f3f5f8; }
+  .use__item h3 i, .order li::before { color: #9a5b00; }
+
+  /* ---- верхняя полоса: бренд и единственная кнопка ------------------------- */
+  .bar { position: fixed; z-index: 40; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem; padding: .7rem var(--v-gutter); background: rgb(236 239 242 / .9); backdrop-filter: blur(8px); box-shadow: 0 1px 0 rgb(20 24 29 / .08); }
+  .bar__brand { display: flex; align-items: center; gap: .6rem; font-family: var(--v-font-display); font-weight: 600; font-size: 1.05rem; color: var(--v-ink); text-decoration: none; }
+  .bar__brand svg { width: 1.15rem; height: 1.15rem; fill: var(--v-accent); flex: none; }
+  .bar .v-btn { padding: .6rem 1.1rem; min-height: 0; font-size: .95rem; }
+
+  /* ---- акт 0: свет включается --------------------------------------------- */
+  .cover__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+  .cover__state { position: absolute; right: var(--v-gutter); bottom: clamp(2rem, 7vh, 4rem); display: grid; justify-items: end; gap: .55rem; text-align: right; }
+  .cover__state span { grid-area: 1 / 1; font-size: var(--v-t-xs); letter-spacing: var(--v-track-wide); text-transform: uppercase; font-weight: 500;
+    color: var(--v-ink-soft); opacity: 0; transition: opacity .35s var(--v-ease-out); }
+  .cover__state span.is-on { opacity: 1; }
+  .cover__state span b { color: var(--v-accent); font-weight: 600; margin-right: .5em; }
+  .cover__scale { position: absolute; right: var(--v-gutter); top: 50%; display: grid; gap: .8rem; transform: translateY(-50%); }
+  .cover__scale i { display: block; width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--v-ink-soft); transition: background-color .3s, box-shadow .3s; }
+  .cover__scale i.is-on { background: var(--v-accent); box-shadow: 0 0 0 4px var(--v-canvas), 0 0 0 5px var(--v-accent); }
+  .cover__scrim { position: absolute; inset: 0; background: linear-gradient(0deg, rgb(13 17 23 / .9) 0%, rgb(13 17 23 / .55) 34%, rgb(13 17 23 / 0) 62%), linear-gradient(90deg, rgb(13 17 23 / .55) 0%, rgb(13 17 23 / 0) 55%); pointer-events: none; }
+  #top h1 { font-size: clamp(2.3rem, 4.6vw, 4.2rem); max-width: 15ch; line-height: 1.04; }
+  #top .v-lede { margin-top: 1.2rem; max-width: 34rem; }
+  #top .v-copy p:has(.v-btn) { margin-top: 1.5rem; }
+  .cover__state span.is-on { color: var(--v-ink); text-shadow: 0 1px 14px rgb(0 0 0 / .9); }
+  .cover__price { margin-top: 1.6rem; display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; color: var(--v-ink-soft); font-size: var(--v-t-sm); }
+  .cover__price b { color: var(--v-ink); font-weight: 600; }
+
+  /* ---- акт 1: три шага ----------------------------------------------------- */
+  .steps__stage { position: absolute; inset: 0; }
+  .steps__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
+  .steps__scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(13 17 23 / .92) 0%, rgb(13 17 23 / .7) 36%, rgb(13 17 23 / 0) 64%); }
+  .step { position: absolute; left: var(--v-gutter); top: 50%; max-width: 30rem; display: grid; gap: .8rem; }
+  .step__n { font-family: var(--v-font-display); font-weight: 700; font-size: clamp(3.5rem, 9vw, 6.5rem); line-height: .9; color: transparent;
+    -webkit-text-stroke: 1px var(--v-accent); }
+  .step h2 { margin: 0; }
+  .steps__bar { position: absolute; left: var(--v-gutter); bottom: clamp(1.6rem, 6vh, 3rem); display: flex; gap: .45rem; }
+  .steps__bar i { display: block; width: 2.6rem; height: 2px; background: var(--v-hair-strong); }
+  .steps__bar i.is-on { background: var(--v-accent); }
+
+  /* ---- акт 2: где работает ------------------------------------------------- */
+  .use { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+  .use__fig { margin: 0; overflow: hidden; border-radius: var(--v-radius); box-shadow: var(--v-e2); }
+  .use__fig img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .use__fig figcaption { padding: .7rem 1rem; font-size: var(--v-t-xs); letter-spacing: var(--v-track-wide); text-transform: uppercase; color: var(--v-ink-soft); background: var(--v-surface); }
+  .use__list { display: grid; gap: 0; }
+  .use__item { padding: 1.1rem 0; border-top: 1px solid var(--v-hair-strong); display: grid; gap: .35rem; }
+  .use__item:last-child { border-bottom: 1px solid var(--v-hair-strong); }
+  .use__item h3 { margin: 0; font-family: var(--v-font-display); font-weight: 600; font-size: 1.15rem; display: flex; gap: .8rem; align-items: baseline; }
+  .use__item h3 i { font-style: normal; color: var(--v-accent); font-size: var(--v-t-xs); letter-spacing: var(--v-track-wide); }
+  .use__item p { margin: 0; color: var(--v-ink-soft); }
+
+  /* ---- акт 3: характеристики ---------------------------------------------- */
+  .spec { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(1.5rem, 5vw, 5rem); align-items: start; }
+  .spec table { width: 100%; border-collapse: collapse; }
+  .spec th, .spec td { text-align: left; padding: 1rem 0; border-top: 1px solid var(--v-hair-strong); vertical-align: baseline; }
+  .spec tr:last-child th, .spec tr:last-child td { border-bottom: 1px solid var(--v-hair-strong); }
+  .spec th { font-weight: 500; color: var(--v-ink-soft); width: 46%; padding-right: 1rem; }
+  .spec td { font-family: var(--v-font-display); font-weight: 600; font-size: 1.1rem; }
+  .spec__note { margin-top: 1rem; font-size: var(--v-t-sm); color: var(--v-ink-soft); }
+
+  /* ---- акт 4: заказ ------------------------------------------------------- */
+  .order { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.5rem, 5vw, 5rem); align-items: start; }
+  .order ol { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 0; }
+  .order li { counter-increment: s; padding: 1.1rem 0 1.1rem 3.2rem; border-top: 1px solid var(--v-hair-strong); position: relative; }
+  .order li:last-child { border-bottom: 1px solid var(--v-hair-strong); }
+  .order li::before { content: "0" counter(s); position: absolute; left: 0; top: 1.1rem; font-family: var(--v-font-display); font-weight: 700; color: var(--v-accent); }
+  .order li b { display: block; font-weight: 600; margin-bottom: .2rem; }
+  .order li span { color: var(--v-ink-soft); }
+  .contact { display: grid; gap: .9rem; padding: clamp(1.4rem, 3vw, 2.2rem); background: var(--v-surface); border-radius: var(--v-radius); box-shadow: var(--v-e2); }
+  .contact p { margin: 0; color: var(--v-ink-soft); }
+  .contact a:not(.v-btn) { color: var(--v-ink); text-decoration-color: var(--v-accent); }
+  .contact__line { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-size: var(--v-t-sm); }
+  footer.foot { padding: 2.4rem var(--v-gutter) 3rem; text-align: center; font-size: var(--v-t-xs); color: var(--v-ink-soft); }
+  footer.foot a { color: inherit; }
+
+  @media (max-width: 860px) {
+    .use, .spec, .order { grid-template-columns: 1fr; }
+    .bar__brand span { display: none; }
+    .cover__img { object-position: 70% 50%; }
+    .cover__scale { display: none; }
+    .cover__state { left: var(--v-gutter); right: var(--v-gutter); justify-items: start; text-align: left; bottom: auto; top: 4.4rem; }
+    .cover__scrim { background: linear-gradient(180deg, rgb(13 17 23 / .55) 0%, rgb(13 17 23 / 0) 28%, rgb(13 17 23 / .78) 62%, rgb(13 17 23 / .92) 100%); }
+    .steps__scrim { background: linear-gradient(180deg, rgb(13 17 23 / .35) 0%, rgb(13 17 23 / .8) 55%, rgb(13 17 23 / .94) 100%); }
+    .step { right: var(--v-gutter); top: auto; bottom: clamp(3.4rem, 12vh, 5rem); max-width: none; }
+    .step__n { font-size: 3.4rem; }
+    .spec th { width: 52%; }
+  }
+  .v-page .v-copy .demo-for { display:flex; width:fit-content; max-width:100%; align-items:center; gap:.6rem; margin:0 0 1.4rem; padding:.35rem .9rem .35rem .4rem; border:1px solid rgb(255 255 255 / .22); border-radius:999px; background:rgb(13 17 23 / .6); color:#eef1f5; font-size:.85rem; line-height:1.3; }
+  .demo-for img { width:40px; height:40px; border-radius:50%; object-fit:cover; flex:none; }
+  @media (max-width:560px){ .demo-for { font-size:.78rem; } }
+</style>
+</head>
+<body class="v-body">
+<div class="v-page">
+
+<header class="bar">
+  <a class="bar__brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18 3 7 18h8l-2 11 12-17h-8z"/></svg><span>{{компания}}</span></a>
+  <a class="v-btn" href="{{ссылка-записи}}">Оставить заявку</a>
+</header>
+
+<!-- Акт 0. Свет включается: тёмный кадр гаснет, под ним тот же кадр с работающим генератором -->
+<section id="top" data-v-act="pin" data-v-span="3" data-v-drift="#0d1117">
+  <div data-v-stage>
+    <div class="v-fill" id="coverImgs">
+      <img class="cover__img" src="assets/cover.webp" alt="Склад с включённым светом, рядом работающий генератор" fetchpriority="high">
+      <img class="cover__img" src="assets/stage-off.webp" alt="Тот же склад без электричества, генератор выключен" fetchpriority="high">
+    </div>
+    <div class="cover__scrim"></div>
+    <div class="v-copy v-copy--lead" data-v-cue="0 1 0 0">
+      <p class="demo-for"><img src="assets/zakazchik.jpg" alt="" width="40" height="40"><span>Демо для Андрея · по заказу «Создать супер презентабильный сайт презентацию»</span></p>
+      <p class="v-label">Автономное электропитание · {{город}}</p>
+      <h1 class="v-display v-display--xl" data-v-kinetic="lines">Генератор {{модель}} – свет, когда сети нет</h1>
+      <p class="v-lede">Электричество для дома, склада и стройки. Покажем, как он работает, и подберём мощность под Ваши нагрузки.</p>
+      <p><a class="v-btn" href="{{ссылка-записи}}">Оставить заявку</a></p>
+      <p class="cover__price"><span><b>{{цена}}</b> – ориентир по модели</span><span>{{условия доставки}}</span></p>
+    </div>
+    <div class="cover__state" id="coverState" aria-hidden="true">
+      <span class="is-on"><b>00</b>Сети нет</span>
+      <span><b>01</b>Генератор работает</span>
+    </div>
+    <div class="cover__scale" id="coverScale" aria-hidden="true"><i class="is-on"></i><i></i></div>
+  </div>
+</section>
+
+<!-- Акт 1. Три шага: пин, реплики сменяются -->
+<section id="kak" data-v-act="pin" data-v-span="2.6" data-v-drift="#0d1117">
+  <div data-v-stage>
+    <div class="steps__stage">
+      <div class="v-fill"><img class="steps__img" src="assets/detail.webp" alt="Блок управления и двигатель промышленного генератора" loading="lazy"></div>
+      <div class="steps__scrim"></div>
+    </div>
+    <div class="step" data-v-cue="0 0.34 0 0.06">
+      <span class="step__n">01</span>
+      <h2 class="v-display v-display--md">Сеть пропала</h2>
+      <p class="v-lede">Свет гаснет, насосы, холодильники и оборудование встают. Это момент, ради которого он и стоит рядом.</p>
+    </div>
+    <div class="step" data-v-cue="0.32 0.66 0.06 0.06">
+      <span class="step__n">02</span>
+      <h2 class="v-display v-display--md">Генератор берёт нагрузку</h2>
+      <p class="v-lede">Запуск: {{тип запуска}}. Мощность подобрана под Ваши нагрузки, а не «с запасом на всякий случай».</p>
+    </div>
+    <div class="step" data-v-cue="0.64 1 0.06 0">
+      <span class="step__n">03</span>
+      <h2 class="v-display v-display--md">Всё работает как обычно</h2>
+      <p class="v-lede">Работаете и живёте, пока сеть не вернётся. Топливо: {{топливо}}, автономность: {{время работы}}.</p>
+    </div>
+    <div class="steps__bar" id="stepsBar" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div>
+  </div>
+</section>
+
+<!-- Акт 2. Где работает: разворот фото + список -->
+<section id="gde" class="v-section v-section--tight" data-v-act="flow" data-v-drift="#eceff2">
+  <div class="v-wrap use">
+    <figure class="use__fig" data-v-reveal="right" data-v-reveal-at="0.1 0.5" style="order:2">
+      <img src="assets/house.webp" alt="Загородный дом с тёплым светом в окнах, рядом генератор" loading="lazy">
+      <figcaption>Дом и дача · склад · стройка</figcaption>
+    </figure>
+    <div class="v-stack" data-v-in data-v-stagger="70">
+      <p class="v-label">Где работает</p>
+      <h2 class="v-display v-display--lg">Три задачи – один генератор</h2>
+      <div class="use__list">
+        <div class="use__item"><h3><i>01</i>Загородный дом</h3><p>Отопление, насос и холодильник не зависят от аварий на линии.</p></div>
+        <div class="use__item"><h3><i>02</i>Склад и производство</h3><p>Оборудование и охрана продолжают работу, смена не срывается.</p></div>
+        <div class="use__item"><h3><i>03</i>Строительная площадка</h3><p>Электричество там, где сети ещё нет: инструмент, освещение, бытовка.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Акт 3. Характеристики: слоты, ничего не выдумываем -->
+<section id="harakteristiki" class="v-section" data-v-act="flow">
+  <div class="v-wrap spec">
+    <div class="v-stack" data-v-in data-v-stagger="60">
+      <p class="v-label">Характеристики</p>
+      <h2 class="v-display v-display--lg">Что внутри</h2>
+      <p class="v-lede">Цифры – из паспорта модели {{модель}}.</p>
+    </div>
+    <div data-v-in data-v-stagger="50">
+      <table>
+        <tr><th>Мощность</th><td>{{мощность}}</td></tr>
+        <tr><th>Топливо</th><td>{{топливо}}</td></tr>
+        <tr><th>Уровень шума</th><td>{{шум}}</td></tr>
+        <tr><th>Время работы без дозаправки</th><td>{{время работы}}</td></tr>
+        <tr><th>Вес и габариты</th><td>{{вес и габариты}}</td></tr>
+        <tr><th>Гарантия</th><td>{{гарантия}}</td></tr>
+      </table>
+      <p class="spec__note">Не подошла мощность – подберём другую модель, цена и условия – в заявке.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Акт 4. Как заказать + контакты -->
+<section id="zakaz" class="v-section" data-v-act="flow" data-v-drift="#e4e8ec">
+  <div class="v-wrap order">
+    <div class="v-stack" data-v-in data-v-stagger="70">
+      <p class="v-label">Как заказать</p>
+      <h2 class="v-display v-display--lg">Три шага до генератора</h2>
+      <ol>
+        <li><b>Оставляете заявку</b><span>Пишете, что нужно запитать и сколько там техники.</span></li>
+        <li><b>Подбираем мощность</b><span>Считаем нагрузку и называем модель с итоговой ценой.</span></li>
+        <li><b>Доставка и запуск</b><span>{{условия доставки}}, запуск и инструктаж: {{запуск и инструктаж}}.</span></li>
+      </ol>
+    </div>
+    <div class="contact" data-v-in data-v-stagger="80">
+      <p class="v-label">Контакты · {{город}}</p>
+      <h3 class="v-display v-display--sm" style="margin:0">Оставьте заявку – ответим в рабочий день</h3>
+      <p><a class="v-btn" href="{{ссылка-записи}}">Оставить заявку</a></p>
+      <div class="contact__line"><a href="tel:{{телефон-для-ссылки}}">{{телефон}}</a><span>{{адрес}}</span><span>{{часы}}</span></div>
+      <div class="contact__line"><a href="{{ссылка-telegram}}">Telegram</a><a href="{{ссылка-whatsapp}}">WhatsApp</a></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  {{юрлицо}} · ИНН {{ИНН}} · <a href="{{ссылка-политика}}">Политика обработки персональных данных</a>
+</footer>
+
+</div>
+<script src="vibe.js"></script>
+<script>
+  Vibe.mount(document.querySelector('.v-page'));
+
+  // Титул: тёмный кадр лежит поверх светлого и гаснет от --v-p акта.
+  // Нижний кадр (с включённым светом) непрозрачен всегда, поэтому просвета между слоями нет.
+  (function () {
+    var act = document.getElementById('top');
+    var off = document.querySelectorAll('#coverImgs .cover__img')[1];
+    var states = document.getElementById('coverState').children;
+    var dots = document.getElementById('coverScale').children;
+    var live = false, last = -1;
+    function ss(t) { t = t < 0 ? 0 : t > 1 ? 1 : t; return t * t * (3 - 2 * t); }
+    function tick() {
+      var p = parseFloat(getComputedStyle(act).getPropertyValue('--v-p')) || 0;
+      var f = ss((p - 0.12) / 0.5);              // 0 = сети нет, 1 = свет включён
+      off.style.opacity = 1; off.style.clipPath = 'inset(0 ' + (f * 100).toFixed(2) + '% 0 0)';
+      var k = f > 0.5 ? 1 : 0;
+      if (k !== last) {
+        last = k;
+        for (var i = 0; i < 2; i++) { states[i].classList.toggle('is-on', i === k); dots[i].classList.toggle('is-on', i === k); }
+      }
+      if (live) requestAnimationFrame(tick);
+    }
+    new IntersectionObserver(function (es) { live = es[0].isIntersecting; if (live) tick(); }).observe(act);
+    tick();
+  })();
+
+  // Три шага: полоска прогресса следует за активной репликой.
+  (function () {
+    var act = document.getElementById('kak');
+    var bars = document.getElementById('stepsBar').children;
+    var live = false, last = -1;
+    function tick() {
+      var p = parseFloat(getComputedStyle(act).getPropertyValue('--v-p')) || 0;
+      var k = p < 0.33 ? 0 : p < 0.66 ? 1 : 2;
+      if (k !== last) { last = k; for (var i = 0; i < 3; i++) bars[i].classList.toggle('is-on', i <= k); }
+      if (live) requestAnimationFrame(tick);
+    }
+    new IntersectionObserver(function (es) { live = es[0].isIntersecting; if (live) tick(); }).observe(act);
+    tick();
+  })();
+</script>
+</body>
+</html>
